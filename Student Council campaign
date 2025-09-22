@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Council Elections 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Subtle Gold Accent -->
+    <!-- Application Structure Plan: A single-page, vertically scrolling application with a fixed navigation header. The structure is thematic rather than a direct slide-to-page conversion, grouping content by purpose (Why, How, What's Next) to create an intuitive user journey. This design choice enhances usability by allowing users (students, teachers) to quickly find relevant information. Interactive elements like a clickable stepper for the 'Leadership Journey' and tabs for 'Campaign Rules' make the content more engaging and less static than a linear presentation. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Leadership Journey -> Goal: Organize/Show Progression -> Viz: Interactive vertical stepper diagram -> Interaction: Click to highlight -> Justification: More dynamic and visually engaging than a bulleted list, clearly showing the hierarchy -> Library/Method: HTML/CSS/JS.
+        - Report Info: Campaign Guidelines & Activities -> Goal: Organize/Inform -> Viz: Tabbed interface -> Interaction: Click to switch content -> Justification: Consolidates dense information into a user-controlled, compact space, preventing information overload -> Library/Method: HTML/CSS/JS.
+        - Report Info: Voting Protocol -> Goal: Show Process -> Viz: Numbered timeline/process flow -> Interaction: None -> Justification: Clearly and simply presents the chronological steps for voting day -> Library/Method: HTML/CSS.
+        - All other content is presented using styled cards, lists, and typography for clarity and visual appeal.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #C08A5A;
+            border-bottom-color: #C08A5A;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #FDFBF8 0%, #F8F3ED 100%);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab.active {
+            background-color: #C08A5A;
+            color: #FFFFFF;
+        }
+        .stepper-item.active .stepper-circle {
+            background-color: #C08A5A;
+            color: #FFFFFF;
+            border-color: #C08A5A;
+        }
+        .stepper-item.active .stepper-title {
+            color: #C08A5A;
+            font-weight: 600;
+        }
+        .loading {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #C08A5A;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="text-xl font-bold text-gray-800">Student Council</div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#why" class="nav-link pb-1">Why It Matters</a>
+                    <a href="#journey" class="nav-link pb-1">The Journey</a>
+                    <a href="#campaign" class="nav-link pb-1">Your Campaign</a>
+                    <a href="#voting" class="nav-link pb-1">Voting Day</a>
+                    <a href="#reflection" class="nav-link pb-1">Reflection</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-gradient py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Student Council Elections 2025</h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-600">“Your Voice, Your School”</p>
+                <p class="mt-6 text-base text-gray-500 max-w-2xl mx-auto">Inspired by the core UAE values of respect, fairness, and responsibility, this is your opportunity to lead, innovate, and make a real difference in our school community.</p>
+            </div>
+        </section>
+
+        <section id="why" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Why Student Leadership Matters</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Student leadership is more than just a title. It's an opportunity for growth, a platform for change, and a vital part of our school's culture. This section explains the core principles that make student voice so important.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card bg-gray-50 p-8 rounded-lg text-center">
+                        <div class="text-4xl text-yellow-500 mb-4">💡</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Share Your Ideas</h3>
+                        <p class="text-gray-600">Students have the right and the responsibility to share their ideas for improving our school, ensuring everyone's voice is heard.</p>
+                    </div>
+                    <div class="card bg-gray-50 p-8 rounded-lg text-center">
+                        <div class="text-4xl text-green-500 mb-4">🌱</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Build Your Skills</h3>
+                        <p class="text-gray-600">Taking on a leadership role helps build essential life skills like confidence, responsibility, and communication.</p>
+                    </div>
+                    <div class="card bg-gray-50 p-8 rounded-lg text-center md:col-span-2 lg:col-span-1">
+                        <div class="text-4xl text-blue-500 mb-4">🤝</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Represent Your Peers</h3>
+                        <p class="text-gray-600">Leaders act as a bridge between students and staff, advocating for their peers and fostering a positive school environment.</p>
+                    </div>
+                </div>
+                <div class="mt-16 bg-stone-100 border-l-4 border-stone-400 text-stone-700 p-8 rounded-r-lg max-w-4xl mx-auto">
+                    <p class="text-xl italic">“The real wealth of the nation is in its children and youth.”</p>
+                    <p class="text-right mt-2 font-semibold">– Sheikh Zayed</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Leadership Journey</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Leadership at our school is a progressive path with opportunities at every level. This journey allows students to grow their skills and responsibilities over time. Explore the different roles below to see how you can get involved.</p>
+                </div>
+                <div id="stepper" class="max-w-2xl mx-auto">
+                    <div class="stepper-item relative flex items-center pb-12 cursor-pointer" data-step="1">
+                        <div class="stepper-line absolute left-6 top-6 h-full border-l-2 border-dashed border-gray-300"></div>
+                        <div class="stepper-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-gray-500 bg-white z-10">1</div>
+                        <div class="ml-6">
+                            <h3 class="stepper-title text-xl font-semibold text-gray-700">Form Captain</h3>
+                            <p class="text-gray-600 mt-1">The first step! One captain is elected per class to represent their form's ideas and concerns.</p>
+                        </div>
+                    </div>
+                    <div class="stepper-item relative flex items-center pb-12 cursor-pointer" data-step="2">
+                        <div class="stepper-line absolute left-6 top-6 h-full border-l-2 border-dashed border-gray-300"></div>
+                        <div class="stepper-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-gray-500 bg-white z-10">2</div>
+                        <div class="ml-6">
+                            <h3 class="stepper-title text-xl font-semibold text-gray-700">Year Representative</h3>
+                            <p class="text-gray-600 mt-1">Chosen from the elected Form Captains, these students represent their entire year group in council meetings.</p>
+                        </div>
+                    </div>
+                    <div class="stepper-item relative flex items-center pb-12 cursor-pointer" data-step="3">
+                        <div class="stepper-line absolute left-6 top-6 h-full border-l-2 border-dashed border-gray-300"></div>
+                        <div class="stepper-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-gray-500 bg-white z-10">3</div>
+                        <div class="ml-6">
+                            <h3 class="stepper-title text-xl font-semibold text-gray-700">School Leaders</h3>
+                            <p class="text-gray-600 mt-1">The highest positions, including Head Boy and Head Girl for Primary and Secondary, who lead the entire student council.</p>
+                        </div>
+                    </div>
+                    <div class="stepper-item relative flex items-center cursor-pointer" data-step="4">
+                        <div class="stepper-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center font-bold text-gray-500 bg-white z-10">4</div>
+                        <div class="ml-6">
+                            <h3 class="stepper-title text-xl font-semibold text-gray-700">Specialized Roles</h3>
+                            <p class="text-gray-600 mt-1">Beyond the main council, students can lead as Sports Captains, Digital Leaders, Wellbeing Champions, and Sustainability Leaders.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="campaign" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Running Your Campaign</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">A successful campaign is built on clear ideas and respectful communication. This section provides the official guidelines you must follow and offers suggestions to help you create an effective and memorable campaign.</p>
+                </div>
+                <div>
+                    <div class="flex justify-center border-b border-gray-200 mb-8">
+                        <button class="tab active py-3 px-6 font-semibold rounded-t-lg" data-tab="guidelines">Campaign Guidelines</button>
+                        <button class="tab text-gray-600 py-3 px-6 font-semibold rounded-t-lg" data-tab="activities">Suggested Activities</button>
+                    </div>
+                    <div id="tab-content" class="max-w-4xl mx-auto">
+                        <div id="guidelines" class="tab-pane">
+                            <ul class="space-y-4">
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✔</span><span><strong>Be respectful and positive:</strong> Focus on your ideas and what you will do, not on criticizing others.</span></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 mt-1">✔</span><span><strong>Share clear ideas:</strong> Your campaign should clearly state how you plan to improve your class and the school.</span></li>
+                                <li class="flex items-start"><span class="text-red-500 font-bold mr-3 mt-1">✖</span><span><strong>Do not pressure others:</strong> Forcing or pressuring others to vote for you is strictly forbidden and against the spirit of fairness.</span></li>
+                            </ul>
+                            <h4 class="font-semibold text-gray-700 mt-8 mb-4">Your campaign can include:</h4>
+                            <div class="grid sm:grid-cols-2 gap-4 text-center">
+                                <div class="bg-gray-100 p-4 rounded-lg">🎤 Speech or Short Talk</div>
+                                <div class="bg-gray-100 p-4 rounded-lg">🎨 Poster</div>
+                                <div class="bg-gray-100 p-4 rounded-lg">🎬 Video</div>
+                                <div class="bg-gray-100 p-4 rounded-lg">✨ Creative Presentation</div>
+                            </div>
+                        </div>
+                        <div id="activities" class="tab-pane hidden">
+                            <ul class="space-y-4 list-disc list-inside text-gray-700">
+                                <li><strong>Write a campaign speech</strong> with 3 key reasons why your classmates should vote for you. Focus on being clear, confident, and concise.</li>
+                                <li><strong>Design an eye-catching poster</strong> that visually represents your main ideas and connects them to our shared UAE values.</li>
+                                <li><strong>Record a 1–2 minute video</strong> for your class. This is a great way to show your personality and explain your platform in a dynamic format.</li>
+                                <li><strong>Role-play a debate</strong> about leadership qualities with a friend. This can help you practice articulating your views and thinking on your feet.</li>
+                            </ul>
+                            <div class="mt-12 p-6 bg-gray-50 rounded-lg shadow-inner">
+                                <h3 class="text-xl font-semibold mb-4">✨ Campaign Speech Assistant</h3>
+                                <p class="text-gray-600 mb-4">Need help getting started? Enter 3 of your main ideas for your campaign, and I'll draft a short speech for you!</p>
+                                <textarea id="speech-input" class="w-full h-24 p-2 rounded-lg border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C08A5A]" placeholder="E.g., 1. More fun school clubs. 2. Better library resources. 3. New recycling initiative."></textarea>
+                                <button id="generate-speech-btn" class="mt-4 w-full bg-[#C08A5A] hover:bg-[#A3734D] text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                                    Generate Speech
+                                </button>
+                                <div id="speech-loading" class="hidden flex justify-center mt-4">
+                                    <div class="loading"></div>
+                                </div>
+                                <div id="speech-output" class="mt-6 p-4 bg-white rounded-lg border border-gray-200 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voting" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Voting Protocol</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">To ensure a fair and transparent election, we follow a strict protocol on voting day. Here is a step-by-step guide to what you can expect when it's time to cast your vote.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="text-center p-6">
+                        <div class="mx-auto w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl font-bold mb-4">1</div>
+                        <h3 class="text-xl font-semibold mb-2">Campaign Day</h3>
+                        <p class="text-gray-600">On Friday, candidates will share their campaigns with the class. Each candidate will have a maximum of 2 minutes.</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="mx-auto w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl font-bold mb-4">2</div>
+                        <h3 class="text-xl font-semibold mb-2">Secret Ballot</h3>
+                        <p class="text-gray-600">After all campaigns are presented, every student will vote once using a secret ballot to ensure privacy and fairness.</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="mx-auto w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl font-bold mb-4">3</div>
+                        <h3 class="text-xl font-semibold mb-2">Counting & Recording</h3>
+                        <p class="text-gray-600">The teacher will count the votes transparently and record the winner in a shared Google Sheet for official documentation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reflection" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Reflect on Leadership</h2>
+                 <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This election is more than a competition; it's a chance to think about what it means to be a leader. Whether you are running for office or voting for a candidate, consider these questions and their deep connection to our UAE values.</p>
+                 <div class="grid md:grid-cols-3 gap-8 mt-12 max-w-6xl mx-auto">
+                    <div class="card border border-gray-200 p-8 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">What makes a good leader?</h3>
+                        <p class="text-gray-600">Think about qualities like listening, empathy, and the courage to act. How do these traits help a leader serve others?</p>
+                    </div>
+                    <div class="card border border-gray-200 p-8 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">How can you represent your class fairly?</h3>
+                        <p class="text-gray-600">Fair representation means considering all viewpoints, not just your own or your friends'. How can you ensure every voice is valued?</p>
+                    </div>
+                    <div class="card border border-gray-200 p-8 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">How does this link to UAE Values?</h3>
+                        <p class="text-gray-600">Consider the values of consultation (Shura), fairness, and service. How are these demonstrated in a democratic election process?</p>
+                    </div>
+                 </div>
+                 <div class="mt-12 p-8 bg-gray-50 rounded-lg shadow-inner max-w-4xl mx-auto">
+                    <h3 class="text-xl font-semibold mb-4">✨ Leadership Reflection Assistant</h3>
+                    <p class="text-gray-600 mb-4">Want to reflect more deeply on these ideas? Enter a leadership quality or a question from above, and I'll provide a detailed reflection.</p>
+                    <textarea id="reflection-input" class="w-full h-24 p-2 rounded-lg border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C08A5A]" placeholder="E.g., What does 'fairness' mean to a leader?"></textarea>
+                    <button id="get-reflection-btn" class="mt-4 w-full bg-[#C08A5A] hover:bg-[#A3734D] text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                        Get Reflection
+                    </button>
+                    <div id="reflection-loading" class="hidden flex justify-center mt-4">
+                        <div class="loading"></div>
+                    </div>
+                    <div id="reflection-output" class="mt-6 p-4 bg-white rounded-lg border border-gray-200 text-left hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Student Council Elections. Our School, Our Voice.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            const header = document.getElementById('header');
+            const headerHeight = header.offsetHeight;
+            
+            window.onscroll = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - headerHeight - 20) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            const stepperItems = document.querySelectorAll('.stepper-item');
+            stepperItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    stepperItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+            if (stepperItems.length > 0) {
+                stepperItems[0].classList.add('active');
+            }
+            
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const target = tab.dataset.tab;
+                    tabPanes.forEach(pane => {
+                        if (pane.id === target) {
+                            pane.classList.remove('hidden');
+                        } else {
+                            pane.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Gemini API Integration
+            const speechInput = document.getElementById('speech-input');
+            const generateSpeechBtn = document.getElementById('generate-speech-btn');
+            const speechLoading = document.getElementById('speech-loading');
+            const speechOutput = document.getElementById('speech-output');
+
+            const reflectionInput = document.getElementById('reflection-input');
+            const getReflectionBtn = document.getElementById('get-reflection-btn');
+            const reflectionLoading = document.getElementById('reflection-loading');
+            const reflectionOutput = document.getElementById('reflection-output');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            async function generateContent(prompt) {
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+
+                let retries = 0;
+                const maxRetries = 3;
+                while (retries < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!response.ok) {
+                             if (response.status === 429) {
+                                console.warn('API rate limit hit, retrying...');
+                                retries++;
+                                const delay = Math.pow(2, retries) * 1000;
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                continue;
+                            }
+                        }
+                        
+                        try {
+                            const result = await response.json();
+                            console.log('API Response:', result);
+                            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'Could not generate content. Please try again.';
+                            return text;
+                        } catch (jsonError) {
+                            console.error('Failed to parse API response as JSON:', jsonError);
+                            return 'Failed to process the API response. Please try again later.';
+                        }
+
+                    } catch (fetchError) {
+                        console.error('API call failed:', fetchError);
+                        retries++;
+                        const delay = Math.pow(2, retries) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+                return 'Failed to generate content after multiple retries. Please try again later.';
+            }
+
+            generateSpeechBtn.addEventListener('click', async () => {
+                console.log('Generating speech...');
+                const ideas = speechInput.value.trim();
+                if (!ideas) {
+                    speechOutput.innerHTML = '<span class="text-red-500">Please enter your ideas first.</span>';
+                    speechOutput.classList.remove('hidden');
+                    return;
+                }
+
+                speechLoading.classList.remove('hidden');
+                speechOutput.classList.add('hidden');
+                
+                try {
+                    const prompt = `You are a helpful assistant for a student running for student council. The user will provide a list of their campaign ideas. Write a short, persuasive, and inspiring campaign speech (3-4 paragraphs) based on these ideas. The speech should start with "Hello everyone!" and end with "Vote for me, because together, we can make our school even better!" The tone should be positive and respectful. The user's ideas are: ${ideas}`;
+
+                    const generatedSpeech = await generateContent(prompt);
+                    
+                    speechOutput.innerHTML = generatedSpeech.replace(/\n/g, '<br>');
+                    speechOutput.classList.remove('hidden');
+                } finally {
+                    speechLoading.classList.add('hidden');
+                }
+            });
+
+            getReflectionBtn.addEventListener('click', async () => {
+                console.log('Generating reflection...');
+                const reflectionQuery = reflectionInput.value.trim();
+                if (!reflectionQuery) {
+                    reflectionOutput.innerHTML = '<span class="text-red-500">Please enter a question or topic.</span>';
+                    reflectionOutput.classList.remove('hidden');
+                    return;
+                }
+
+                reflectionLoading.classList.remove('hidden');
+                reflectionOutput.classList.add('hidden');
+                
+                try {
+                    const prompt = `You are a thoughtful reflection guide for students. Provide a one-paragraph reflection on the following topic or question related to leadership and school values: "${reflectionQuery}". Your response should be insightful and help the student think more deeply about the topic.`;
+
+                    const generatedReflection = await generateContent(prompt);
+
+                    reflectionOutput.innerHTML = generatedReflection.replace(/\n/g, '<br>');
+                    reflectionOutput.classList.remove('hidden');
+                } finally {
+                    reflectionLoading.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
